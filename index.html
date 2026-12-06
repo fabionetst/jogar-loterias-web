@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogar Loterias Web | Lotofácil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="container">
+            <h1>Jogar Loterias Web</h1>
+            <p>Gerador e analisador estatístico — Lotofácil (01 a 25)</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card" aria-labelledby="titulo-config">
+            <h2 id="titulo-config">Configuração do Palpite</h2>
+
+            <form id="form-gerador" class="controles">
+                <div class="campo">
+                    <label for="qtd-dezenas">Dezenas por aposta</label>
+                    <select id="qtd-dezenas" name="qtd-dezenas">
+                        <option value="15" selected>15 dezenas (Aposta simples)</option>
+                        <option value="16">16 dezenas</option>
+                        <option value="17">17 dezenas</option>
+                        <option value="18">18 dezenas</option>
+                        <option value="19">19 dezenas</option>
+                        <option value="20">20 dezenas</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="qtd-jogos">Quantidade de jogos</label>
+                    <input type="number" id="qtd-jogos" name="qtd-jogos" min="1" max="10" value="1">
+                </div>
+
+                <div class="acoes-form">
+                    <button type="submit" class="btn btn-primario">Gerar Palpites</button>
+                    <button type="button" id="btn-limpar-volante" class="btn btn-secundario">Limpar Volante</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="grid-principal">
+            <article class="card" aria-labelledby="titulo-volante">
+                <div class="topo-card">
+                    <h2 id="titulo-volante">Volante Lotofácil (01 a 25)</h2>
+                    <span id="contador-selecionadas" class="badge">0 / 15 selecionadas</span>
+                </div>
+                <p class="dica">Clique nos números para marcar manualmente ou clique em <b>Gerar Palpites</b>.</p>
+
+                <div id="grade-dezenas" class="grade-volante" role="group" aria-label="Volante de 01 a 25"></div>
+
+                <button type="button" id="btn-salvar-jogo" class="btn btn-sucesso">Salvar Jogo Atual</button>
+            </article>
+
+            <aside class="card" aria-labelledby="titulo-estatisticas">
+                <h2 id="titulo-estatisticas">Análise Estatística</h2>
+                <ul class="lista-metricas">
+                    <li>
+                        <span>Pares / Ímpares:</span>
+                        <strong id="stat-pares-impares">0 P / 0 I</strong>
+                    </li>
+                    <li>
+                        <span>Números Primos:</span>
+                        <strong id="stat-primos">0</strong>
+                    </li>
+                    <li>
+                        <span>Soma das Dezenas:</span>
+                        <strong id="stat-soma">0</strong>
+                    </li>
+                    <li>
+                        <span>Moldura / Centro:</span>
+                        <strong id="stat-moldura">0 M / 0 C</strong>
+                    </li>
+                </ul>
+                <p id="feedback-estatistico" class="alerta-info">
+                    Selecione ou gere 15 dezenas para analisar o equilíbrio estatístico do jogo.
+                </p>
+            </aside>
+        </section>
+
+        <section class="card" aria-labelledby="titulo-salvos">
+            <div class="topo-card">
+                <h2 id="titulo-salvos">Jogos Salvos (<span id="contador-salvos">0</span>)</h2>
+                <button type="button" id="btn-limpar-salvos" class="btn btn-perigo">Limpar Todos</button>
+            </div>
+
+            <div id="lista-jogos-salvos" class="lista-jogos">
+                <p class="mensagem-vazia">Nenhum jogo salvo ainda.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <p>Desenvolvido por Fábio Teixeira • Jogar Loterias Web</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
